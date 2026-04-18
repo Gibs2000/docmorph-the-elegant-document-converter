@@ -34,16 +34,11 @@ export function ConverterWidget() {
   const [targetFormat, setTargetFormat] = useState<ConversionFormat>('pdf');
   const [progress, setProgress] = useState(0);
   const [statusText, setStatusText] = useState('Initializing...');
-  const [downloadUrl, setDownloadUrl] = useState<string | null>(null);
+  const [resultBlob, setResultBlob] = useState<Blob | null>(null);
   const { isAuthenticated } = useConvexAuth();
   const generateUploadUrl = useMutation(api.files.generateUploadUrl);
   const saveFileMetadata = useMutation(api.files.saveFileMetadata);
-  // Memory safety: Clean up object URLs
-  useEffect(() => {
-    return () => {
-      if (downloadUrl) URL.revokeObjectURL(downloadUrl);
-    };
-  }, [downloadUrl]);
+
   const inputFormat = useMemo(() => {
     if (!file) return '';
     return file.name.split('.').pop()?.toLowerCase() || '';
@@ -85,11 +80,7 @@ export function ConverterWidget() {
   };
   const startConversion = async () => {
     if (!file) return;
-    // Revoke old URL if existing to save memory
-    if (downloadUrl) {
-      URL.revokeObjectURL(downloadUrl);
-      setDownloadUrl(null);
-    }
+    setResultBlob(null);
     setStep('PROCESSING');
     setProgress(10);
     setStatusText(`Reading ${inputFormat.toUpperCase()}...`);
@@ -106,8 +97,7 @@ export function ConverterWidget() {
       clearInterval(interval);
       setProgress(100);
       setStatusText("Conversion complete!");
-      const url = URL.createObjectURL(resultBlob);
-      setDownloadUrl(url);
+      setResultBlob(resultBlob);
       void syncToHistory(resultBlob, file.name);
       setTimeout(() => {
         setStep('DONE');
@@ -124,12 +114,24 @@ export function ConverterWidget() {
     }
   };
   const reset = () => {
-    if (downloadUrl) URL.revokeObjectURL(downloadUrl);
+    setResultBlob(null);
     setFile(null);
     setStep('IDLE');
-    setDownloadUrl(null);
     setProgress(0);
   };
+
+  const handleDownload = useCallback(() => {
+    if (!resultBlob || !file) return;
+    const newFilename = `${file?.name?.split('.')[0] || 'document'}.${targetFormat === 'markdown' ? 'md' : targetFormat}`;
+    const url = URL.createObjectURL(resultBlob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = newFilename;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  }, [resultBlob, file, targetFormat]);
   return (
     <Card className="shadow-2xl border-indigo-500/10 overflow-hidden bg-card/60 backdrop-blur-xl">
       <CardContent className="p-0">
@@ -207,10 +209,8 @@ export function ConverterWidget() {
               </div>
               <h3 className="text-2xl font-bold">Document Ready</h3>
               <div className="flex flex-col gap-3">
-                <Button asChild size="lg" className="h-14 rounded-xl bg-indigo-600 hover:bg-indigo-700 shadow-xl font-bold">
-                  <a href={downloadUrl || '#'} download={`${file?.name.split('.')[0]}.${targetFormat === 'markdown' ? 'md' : targetFormat}`}>
-                    <Download className="mr-2 h-5 w-5" /> Download {targetFormat.toUpperCase()}
-                  </a>
+                <Button size="lg" className="h-14 rounded-xl bg-indigo-600 hover:bg-indigo-700 shadow-xl font-bold" onClick={handleDownload}>
+                  <Download className="mr-2 h-5 w-5" /> Download {targetFormat.toUpperCase()}
                 </Button>
                 <Button variant="ghost" onClick={reset} className="h-10 rounded-xl font-bold text-muted-foreground">
                   <RefreshCcw className="mr-2 h-4 w-4" /> New Conversion
