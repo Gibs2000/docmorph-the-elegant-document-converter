@@ -1,6 +1,6 @@
 # FileVault
 
-[cloudflarebutton]
+[![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/Gibs2000/docmorph-the-elegant-document-converter)
 
 A modern full-stack file management application built with Cloudflare Workers, React, Convex, and Tailwind CSS. Securely upload, list, download, and delete files with user authentication (email/password with OTP verification, anonymous sign-in), responsive UI, dark mode support, and production-ready architecture.
 
@@ -123,7 +123,7 @@ Or manually:
 
 **Custom Domain**: Update `wrangler.jsonc` and `wrangler.toml` if needed.
 
-[cloudflarebutton]
+[![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/Gibs2000/docmorph-the-elegant-document-converter)
 
 **Bindings**: Worker automatically binds `ASSETS` for static files.
 
