@@ -1,4 +1,4 @@
-import React, { useState, useCallback, useMemo } from 'react';
+import React, { useState, useCallback, useMemo, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -38,6 +38,12 @@ export function ConverterWidget() {
   const { isAuthenticated } = useConvexAuth();
   const generateUploadUrl = useMutation(api.files.generateUploadUrl);
   const saveFileMetadata = useMutation(api.files.saveFileMetadata);
+  // Memory safety: Clean up object URLs
+  useEffect(() => {
+    return () => {
+      if (downloadUrl) URL.revokeObjectURL(downloadUrl);
+    };
+  }, [downloadUrl]);
   const inputFormat = useMemo(() => {
     if (!file) return '';
     return file.name.split('.').pop()?.toLowerCase() || '';
@@ -79,6 +85,11 @@ export function ConverterWidget() {
   };
   const startConversion = async () => {
     if (!file) return;
+    // Revoke old URL if existing to save memory
+    if (downloadUrl) {
+      URL.revokeObjectURL(downloadUrl);
+      setDownloadUrl(null);
+    }
     setStep('PROCESSING');
     setProgress(10);
     setStatusText(`Reading ${inputFormat.toUpperCase()}...`);

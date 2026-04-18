@@ -19,7 +19,7 @@ export default function HomePage() {
       </div>
       <nav className="fixed top-0 w-full z-50 border-b bg-background/80 backdrop-blur-md">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2 pl-8 md:pl-10">
             <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-600 to-purple-600 flex items-center justify-center shadow-indigo-500/20 shadow-xl">
               <Sparkles className="w-5 h-5 text-white" />
             </div>
@@ -32,8 +32,8 @@ export default function HomePage() {
                 <DialogTrigger asChild>
                   <Button variant="ghost" size="sm" className="font-bold">Sign In</Button>
                 </DialogTrigger>
-                <DialogContent className="sm:max-w-[400px] p-0 overflow-hidden border-none bg-transparent shadow-none">
-                  <div className="bg-card p-8 rounded-2xl border shadow-2xl">
+                <DialogContent className="sm:max-w-[400px] p-0 overflow-hidden border border-border bg-card shadow-2xl rounded-2xl">
+                  <div className="p-8">
                     <div className="text-center mb-6">
                       <h2 className="text-2xl font-bold mb-1">Welcome Back</h2>
                       <p className="text-sm text-muted-foreground">Securely access your conversion history</p>
@@ -46,8 +46,8 @@ export default function HomePage() {
                 <DialogTrigger asChild>
                   <Button size="sm" className="bg-indigo-600 hover:bg-indigo-700 rounded-full px-5 font-bold shadow-lg shadow-indigo-600/20">Start Converting</Button>
                 </DialogTrigger>
-                <DialogContent className="sm:max-w-[400px] p-0 overflow-hidden border-none bg-transparent shadow-none">
-                  <div className="bg-card p-8 rounded-2xl border shadow-2xl">
+                <DialogContent className="sm:max-w-[400px] p-0 overflow-hidden border border-border bg-card shadow-2xl rounded-2xl">
+                  <div className="p-8">
                     <div className="text-center mb-6">
                       <h2 className="text-2xl font-bold mb-1">Create Account</h2>
                       <p className="text-sm text-muted-foreground">Unlock history sync and pro tools</p>
@@ -119,8 +119,8 @@ export default function HomePage() {
                 <DialogTrigger asChild>
                   <Button size="lg" className="bg-white text-indigo-600 hover:bg-indigo-50 rounded-full px-10 font-black text-lg shadow-2xl">Convert Now</Button>
                 </DialogTrigger>
-                <DialogContent className="sm:max-w-[400px] p-0 overflow-hidden border-none bg-transparent shadow-none">
-                  <div className="bg-card p-8 rounded-2xl border shadow-2xl">
+                <DialogContent className="sm:max-w-[400px] p-0 overflow-hidden border border-border bg-card shadow-2xl rounded-2xl">
+                  <div className="p-8">
                     <SignInForm />
                   </div>
                 </DialogContent>

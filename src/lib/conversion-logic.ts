@@ -54,9 +54,26 @@ export async function processConversion(file: File, target: ConversionFormat): P
     }
     case 'pdf': {
       const text = await getPlainText();
-      const doc = new jsPDF();
-      const splitText = doc.splitTextToSize(text, 180);
-      doc.text(splitText, 10, 10);
+      const doc = new jsPDF({
+        orientation: 'p',
+        unit: 'mm',
+        format: 'a4',
+      });
+      const margin = 15;
+      const pageWidth = doc.internal.pageSize.getWidth();
+      const pageHeight = doc.internal.pageSize.getHeight();
+      const maxWidth = pageWidth - margin * 2;
+      const lines = doc.splitTextToSize(text, maxWidth);
+      let cursorY = margin;
+      const lineHeight = 7;
+      lines.forEach((line: string) => {
+        if (cursorY + lineHeight > pageHeight - margin) {
+          doc.addPage();
+          cursorY = margin;
+        }
+        doc.text(line, margin, cursorY);
+        cursorY += lineHeight;
+      });
       return doc.output('blob');
     }
     case 'xlsx': {
@@ -81,7 +98,6 @@ export async function processConversion(file: File, target: ConversionFormat): P
         const slide = pres.addSlide();
         slide.addText(lines.slice(i, i + 10).join('\n'), { x: 1, y: 1, w: 8, h: 4, fontSize: 18 });
       }
-      // Fixed: Pass options object instead of string literal to match WriteProps
       const buffer = await pres.write({ outputType: 'blob' }) as Blob;
       return buffer;
     }
