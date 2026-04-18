@@ -7,7 +7,7 @@ import { Authenticated, Unauthenticated } from "convex/react";
 import { SignInForm } from "@/components/SignInForm";
 import { ConverterWidget } from '@/components/converter/ConverterWidget';
 import { Sparkles, ShieldCheck, Zap, Cloud, FileCode, FileSpreadsheet, Lock, FileText } from 'lucide-react';
-import { Dialog, DialogContent, DialogTrigger } from "@/components/ui/dialog";
+import { Dialog, DialogContent, DialogTrigger, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 export default function HomePage() {
   return (
@@ -35,8 +35,8 @@ export default function HomePage() {
                 <DialogContent className="sm:max-w-[400px] p-0 overflow-hidden border border-border bg-card shadow-2xl rounded-2xl">
                   <div className="p-8">
                     <div className="text-center mb-6">
-                      <h2 className="text-2xl font-bold mb-1">Welcome Back</h2>
-                      <p className="text-sm text-muted-foreground">Securely access your conversion history</p>
+                      <DialogTitle className="text-2xl font-bold mb-1">Sign In</DialogTitle>
+                      <DialogDescription className="text-sm text-muted-foreground">Securely access your conversion history</DialogDescription>
                     </div>
                     <SignInForm />
                   </div>
@@ -49,8 +49,8 @@ export default function HomePage() {
                 <DialogContent className="sm:max-w-[400px] p-0 overflow-hidden border border-border bg-card shadow-2xl rounded-2xl">
                   <div className="p-8">
                     <div className="text-center mb-6">
-                      <h2 className="text-2xl font-bold mb-1">Create Account</h2>
-                      <p className="text-sm text-muted-foreground">Unlock history sync and pro tools</p>
+                      <DialogTitle className="text-2xl font-bold mb-1">Create Account</DialogTitle>
+                      <DialogDescription className="text-sm text-muted-foreground">Unlock history sync and pro tools</DialogDescription>
                     </div>
                     <SignInForm />
                   </div>
@@ -121,6 +121,10 @@ export default function HomePage() {
                 </DialogTrigger>
                 <DialogContent className="sm:max-w-[400px] p-0 overflow-hidden border border-border bg-card shadow-2xl rounded-2xl">
                   <div className="p-8">
+                    <div className="text-center mb-6">
+                      <DialogTitle className="text-2xl font-bold mb-1">Sign In or Create Account</DialogTitle>
+                      <DialogDescription className="text-sm text-muted-foreground">Access your conversion history and start converting documents securely</DialogDescription>
+                    </div>
                     <SignInForm />
                   </div>
                 </DialogContent>
