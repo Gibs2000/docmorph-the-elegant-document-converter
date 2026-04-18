@@ -1,6 +1,5 @@
-/* This is a demo sidebar. **COMPULSORY** Edit this file to customize the sidebar OR remove it from appLayout OR don't use appLayout at all */
 import React from "react";
-import { Home, Layers, Compass, Star, Settings, LifeBuoy } from "lucide-react";
+import { Home, Clock, Sparkles, LifeBuoy, Github } from "lucide-react";
 import { Link, useLocation } from "react-router-dom";
 import {
   Sidebar,
@@ -9,62 +8,88 @@ import {
   SidebarGroup,
   SidebarHeader,
   SidebarSeparator,
-  SidebarInput,
   SidebarGroupLabel,
   SidebarMenu,
   SidebarMenuItem,
   SidebarMenuButton,
-  SidebarMenuAction,
-  SidebarMenuBadge,
 } from "@/components/ui/sidebar";
-
+import { Authenticated } from "convex/react";
 const navItems = [
-  { label: "Home", path: "/", icon: Home },
-  { label: "About", path: "/about", icon: Compass },
+  { label: "Converter", path: "/", icon: Home },
 ];
-
+const authNavItems = [
+  { label: "History", path: "/dashboard", icon: Clock },
+];
 export function AppSidebar(): JSX.Element {
   const { pathname } = useLocation();
-
   return (
-    <Sidebar>
+    <Sidebar collapsible="icon">
       <SidebarHeader>
-        <div className="flex items-center gap-2 px-2 py-1">
-          <div className="h-6 w-6 rounded-md bg-gradient-to-br from-indigo-500 to-purple-500" />
-          <span className="text-sm font-medium">Demo Sidebar</span>
+        <div className="flex items-center gap-3 px-2 py-2">
+          <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-indigo-600 to-purple-600 text-white shadow-lg">
+            <Sparkles className="h-5 w-5" />
+          </div>
+          <div className="flex flex-col gap-0.5 leading-none">
+            <span className="font-display font-bold text-lg tracking-tight">DocMorph</span>
+            <span className="text-[10px] text-muted-foreground uppercase tracking-widest font-medium">Pro Edition</span>
+          </div>
         </div>
-        <SidebarInput placeholder="Search" />
       </SidebarHeader>
       <SidebarContent>
         <SidebarGroup>
           <SidebarMenu>
             {navItems.map((item) => (
               <SidebarMenuItem key={item.path}>
-                <SidebarMenuButton asChild isActive={pathname === item.path}>
-                  <Link to={item.path}><item.icon /> <span>{item.label}</span></Link>
+                <SidebarMenuButton asChild isActive={pathname === item.path} tooltip={item.label}>
+                  <Link to={item.path}>
+                    <item.icon className="h-4 w-4" />
+                    <span className="font-medium">{item.label}</span>
+                  </Link>
                 </SidebarMenuButton>
               </SidebarMenuItem>
             ))}
+            <Authenticated>
+              {authNavItems.map((item) => (
+                <SidebarMenuItem key={item.path}>
+                  <SidebarMenuButton asChild isActive={pathname === item.path} tooltip={item.label}>
+                    <Link to={item.path}>
+                      <item.icon className="h-4 w-4" />
+                      <span className="font-medium">{item.label}</span>
+                    </Link>
+                  </SidebarMenuButton>
+                </SidebarMenuItem>
+              ))}
+            </Authenticated>
           </SidebarMenu>
         </SidebarGroup>
-
         <SidebarSeparator />
-
         <SidebarGroup>
-          <SidebarGroupLabel>Quick Links</SidebarGroupLabel>
+          <SidebarGroupLabel>Resources</SidebarGroupLabel>
           <SidebarMenu>
             <SidebarMenuItem>
-              <SidebarMenuButton asChild isActive={pathname === "/"}>
-                <Link to="/"><Star /> <span>Starred</span></Link>
+              <SidebarMenuButton asChild tooltip="Documentation">
+                <a href="#" className="flex items-center gap-2">
+                  <LifeBuoy className="h-4 w-4" />
+                  <span>Help & Support</span>
+                </a>
               </SidebarMenuButton>
-              <SidebarMenuBadge>5</SidebarMenuBadge>
             </SidebarMenuItem>
-
+            <SidebarMenuItem>
+              <SidebarMenuButton asChild tooltip="Source Code">
+                <a href="https://github." className="flex items-center gap-2">
+                  <Github className="h-4 w-4" />
+                  <span>GitHub</span>
+                </a>
+              </SidebarMenuButton>
+            </SidebarMenuItem>
           </SidebarMenu>
         </SidebarGroup>
       </SidebarContent>
-      <SidebarFooter>
-        <div className="px-2 text-xs text-muted-foreground">A simple shadcn sidebar</div>
+      <SidebarFooter className="p-4">
+        <div className="rounded-xl bg-muted/50 p-3 text-[10px] text-muted-foreground leading-relaxed">
+          DocMorph v1.2.0 <br />
+          All processing is done locally.
+        </div>
       </SidebarFooter>
     </Sidebar>
   );

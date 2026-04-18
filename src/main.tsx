@@ -14,18 +14,28 @@ import { ConvexAuthProvider } from "@convex-dev/auth/react";
 import { convex } from '@/lib/convex';
 import '@/index.css'
 import HomePage from '@/pages/HomePage';
+import { DashboardPage } from '@/pages/DashboardPage';
 import { AboutPage } from '@/pages/AboutPage';
+import { AppLayout } from '@/components/layout/AppLayout';
 const queryClient = new QueryClient();
 const router = createBrowserRouter([
   {
-    path: "/",
-    element: <HomePage />,
+    element: <AppLayout />,
     errorElement: <RouteErrorBoundary />,
-  },
-  {
-    path: "/about",
-    element: <AboutPage />,
-    errorElement: <RouteErrorBoundary />,
+    children: [
+      {
+        path: "/",
+        element: <HomePage />,
+      },
+      {
+        path: "/dashboard",
+        element: <DashboardPage />,
+      },
+      {
+        path: "/about",
+        element: <AboutPage />,
+      }
+    ]
   }
 ]);
 createRoot(document.getElementById('root')!).render(
