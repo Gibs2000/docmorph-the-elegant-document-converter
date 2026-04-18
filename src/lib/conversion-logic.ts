@@ -1,47 +1,102 @@
 import { marked } from 'marked';
 import TurndownService from 'turndown';
-export type ConversionFormat = 'markdown' | 'html' | 'txt' | 'pdf' | 'json';
+import mammoth from 'mammoth';
+import { Document, Packer, Paragraph, TextRun } from 'docx';
+import * as XLSX from 'xlsx';
+import { jsPDF } from 'jspdf';
+import pptxgen from 'pptxgenjs';
+export type ConversionFormat = 'markdown' | 'html' | 'txt' | 'pdf' | 'docx' | 'xlsx' | 'csv' | 'pptx';
 /**
- * Handles the document conversion process locally in the browser.
+ * Enhanced document conversion engine handling text and binary formats locally.
  */
 export async function processConversion(file: File, target: ConversionFormat): Promise<Blob> {
-  const content = await file.text();
   const fileName = file.name.toLowerCase();
-  // Real logic for text-based formats
-  if (target === 'html') {
-    let htmlResult = '';
-    if (fileName.endsWith('.md')) {
-      htmlResult = await marked.parse(content);
-    } else {
-      // Default wrap in pre if not MD
-      htmlResult = `<pre>${content}</pre>`;
+  const extension = fileName.split('.').pop();
+  // Helper to extract text from various formats
+  async function getPlainText(): Promise<string> {
+    if (extension === 'docx') {
+      const arrayBuffer = await file.arrayBuffer();
+      const result = await mammoth.extractRawText({ arrayBuffer });
+      return result.value;
     }
-    return new Blob([htmlResult], { type: 'text/html' });
-  }
-  if (target === 'markdown') {
-    let mdResult = '';
-    if (fileName.endsWith('.html')) {
-      const turndownService = new TurndownService();
-      mdResult = turndownService.turndown(content);
-    } else {
-      mdResult = content; // Pass-through
+    if (extension === 'xlsx' || extension === 'csv') {
+      const arrayBuffer = await file.arrayBuffer();
+      const workbook = XLSX.read(arrayBuffer, { type: 'array' });
+      const firstSheet = workbook.Sheets[workbook.SheetNames[0]];
+      return XLSX.utils.sheet_to_csv(firstSheet);
     }
-    return new Blob([mdResult], { type: 'text/markdown' });
+    return await file.text();
   }
-  if (target === 'txt') {
-    // Basic stripping for demonstration
-    const stripped = content.replace(/<[^>]*>/g, '').replace(/#+\s/g, '');
-    return new Blob([stripped], { type: 'text/plain' });
+  // Conversion Logic Switch
+  switch (target) {
+    case 'html': {
+      if (extension === 'docx') {
+        const arrayBuffer = await file.arrayBuffer();
+        const result = await mammoth.convertToHtml({ arrayBuffer });
+        return new Blob([result.value], { type: 'text/html' });
+      }
+      const text = await getPlainText();
+      const html = extension === 'md' ? await marked.parse(text) : `<pre>${text}</pre>`;
+      return new Blob([html], { type: 'text/html' });
+    }
+    case 'docx': {
+      const text = await getPlainText();
+      const doc = new Document({
+        sections: [{
+          properties: {},
+          children: text.split('\n').map(line => new Paragraph({
+            children: [new TextRun(line)],
+          })),
+        }],
+      });
+      const buffer = await Packer.toBlob(doc);
+      return buffer;
+    }
+    case 'pdf': {
+      const text = await getPlainText();
+      const doc = new jsPDF();
+      const splitText = doc.splitTextToSize(text, 180);
+      doc.text(splitText, 10, 10);
+      return doc.output('blob');
+    }
+    case 'xlsx': {
+      const text = await getPlainText();
+      const rows = text.split('\n').map(row => row.split(','));
+      const worksheet = XLSX.utils.aoa_to_sheet(rows);
+      const workbook = XLSX.utils.book_new();
+      XLSX.utils.book_append_sheet(workbook, worksheet, "Sheet1");
+      const excelBuffer = XLSX.write(workbook, { bookType: 'xlsx', type: 'array' });
+      return new Blob([excelBuffer], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+    }
+    case 'csv': {
+      const text = await getPlainText();
+      return new Blob([text], { type: 'text/csv' });
+    }
+    case 'pptx': {
+      const text = await getPlainText();
+      const pres = new pptxgen();
+      const lines = text.split('\n').filter(l => l.trim());
+      // Create slides for every 10 lines
+      for (let i = 0; i < lines.length; i += 10) {
+        const slide = pres.addSlide();
+        slide.addText(lines.slice(i, i + 10).join('\n'), { x: 1, y: 1, w: 8, h: 4, fontSize: 18 });
+      }
+      const buffer = await pres.write('blob') as Blob;
+      return buffer;
+    }
+    case 'markdown': {
+      if (extension === 'html') {
+        const turndownService = new TurndownService();
+        const html = await file.text();
+        return new Blob([turndownService.turndown(html)], { type: 'text/markdown' });
+      }
+      const text = await getPlainText();
+      return new Blob([text], { type: 'text/markdown' });
+    }
+    case 'txt':
+    default: {
+      const text = await getPlainText();
+      return new Blob([text], { type: 'text/plain' });
+    }
   }
-  // Mock logic for binary formats (PDF) to demonstrate UI
-  if (target === 'pdf') {
-    return new Promise((resolve) => {
-      setTimeout(() => {
-        // Just return a text blob labeled as PDF for simulation in Phase 1
-        resolve(new Blob(["Simulated PDF Content\nIn a real app, this would use a library like jsPDF."], { type: 'application/pdf' }));
-      }, 2000);
-    });
-  }
-  // Default fallback
-  return new Blob([content], { type: 'text/plain' });
 }
