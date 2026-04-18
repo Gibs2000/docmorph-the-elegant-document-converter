@@ -56,12 +56,12 @@ export function DropZone({ onFileAccepted }: DropZoneProps) {
       </div>
       <div className="space-y-2 max-w-sm">
         <h3 className="text-xl font-bold tracking-tight">
-          {isDragActive ? "Release to Morph" : "Upload Professional Documents"}
+          {isDragActive ? "Release to Convert" : "Select Document to Convert"}
         </h3>
         <p className="text-sm text-muted-foreground leading-relaxed px-4">
           Drag & drop any <span className="text-indigo-500 font-bold">Office</span>, <span className="text-indigo-500 font-bold">PDF</span>, or <span className="text-indigo-500 font-bold">Text</span> file.
           <span className="block mt-2 font-mono text-[10px] uppercase tracking-widest text-indigo-500/50">
-            DOCX • XLSX • PPTX • PDF • CSV • MD
+            Professional Multi-Format Engine
           </span>
         </p>
       </div>

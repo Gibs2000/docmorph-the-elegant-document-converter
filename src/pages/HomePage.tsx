@@ -6,7 +6,7 @@ import { SignOutButton } from '@/components/SignOutButton';
 import { Authenticated, Unauthenticated } from "convex/react";
 import { SignInForm } from "@/components/SignInForm";
 import { ConverterWidget } from '@/components/converter/ConverterWidget';
-import { Sparkles, ShieldCheck, Zap, Cloud, FileCode, FileSpreadsheet, Lock } from 'lucide-react';
+import { Sparkles, ShieldCheck, Zap, Cloud, FileCode, FileSpreadsheet, Lock, FileText } from 'lucide-react';
 import { Dialog, DialogContent, DialogTrigger } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 export default function HomePage() {
@@ -23,7 +23,7 @@ export default function HomePage() {
             <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-600 to-purple-600 flex items-center justify-center shadow-indigo-500/20 shadow-xl">
               <Sparkles className="w-5 h-5 text-white" />
             </div>
-            <span className="font-display font-bold text-xl tracking-tight hidden sm:block">DocMorph</span>
+            <span className="font-display font-bold text-xl tracking-tight hidden sm:block">All Document Converter</span>
           </div>
           <div className="flex items-center gap-3">
             <ThemeToggle className="relative top-0 right-0" />
@@ -36,7 +36,7 @@ export default function HomePage() {
                   <div className="bg-card p-8 rounded-2xl border shadow-2xl">
                     <div className="text-center mb-6">
                       <h2 className="text-2xl font-bold mb-1">Welcome Back</h2>
-                      <p className="text-sm text-muted-foreground">Securely access your conversion vault</p>
+                      <p className="text-sm text-muted-foreground">Securely access your conversion history</p>
                     </div>
                     <SignInForm />
                   </div>
@@ -44,7 +44,7 @@ export default function HomePage() {
               </Dialog>
               <Dialog>
                 <DialogTrigger asChild>
-                  <Button size="sm" className="bg-indigo-600 hover:bg-indigo-700 rounded-full px-5 font-bold shadow-lg shadow-indigo-600/20">Get Started</Button>
+                  <Button size="sm" className="bg-indigo-600 hover:bg-indigo-700 rounded-full px-5 font-bold shadow-lg shadow-indigo-600/20">Start Converting</Button>
                 </DialogTrigger>
                 <DialogContent className="sm:max-w-[400px] p-0 overflow-hidden border-none bg-transparent shadow-none">
                   <div className="bg-card p-8 rounded-2xl border shadow-2xl">
@@ -67,11 +67,11 @@ export default function HomePage() {
         <div className="pt-28 pb-12 md:pt-40 md:pb-24 flex flex-col items-center text-center">
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-indigo-500/10 border border-indigo-500/20 text-[10px] uppercase tracking-[0.2em] font-black text-indigo-600 mb-10 animate-fade-in shadow-sm">
             <span className="flex h-2 w-2 rounded-full bg-indigo-500 animate-pulse" />
-            Universal Office Engine v2.0
+            Universal Conversion Engine v2.0
           </div>
           <h1 className="text-6xl md:text-8xl lg:text-9xl font-display font-bold tracking-tighter text-balance leading-[0.9] mb-10 animate-slide-up">
-            Office formats <br />
-            <span className="text-gradient">morphed locally.</span>
+            All Document <br />
+            <span className="text-gradient">Converter.</span>
           </h1>
           <p className="max-w-3xl text-lg md:text-2xl text-muted-foreground mb-16 animate-slide-up [animation-delay:200ms] leading-relaxed font-medium">
             Professional-grade conversion for <span className="text-foreground font-bold">DOCX, PDF, XLSX</span> and more.
@@ -93,17 +93,17 @@ export default function HomePage() {
             <FeatureCard
               icon={<Lock className="w-5 h-5" />}
               title="Absolute Privacy"
-              description="Built with Mammoth and SheetJS. Binary data like DOCX or XLSX is parsed entirely via client-side WebAssembly. 100% Zero-Server Processing."
+              description="Built with industry standards. Binary data like DOCX or XLSX is parsed entirely via client-side libraries. 100% Local Processing."
             />
             <FeatureCard
               icon={<Zap className="w-5 h-5" />}
-              title="Instant Morphing"
+              title="Instant Results"
               description="No upload queues. No processing delays. Native performance ensures large documents are converted in milliseconds using your device's power."
             />
             <FeatureCard
               icon={<Cloud className="w-5 h-5" />}
-              title="Synced Library"
-              description="Connect your account to securely store conversion results in your private vault. Access your morphed documents from any device, anywhere."
+              title="History Sync"
+              description="Connect your account to securely store conversion results in your private vault. Access your converted documents from any device."
             />
           </div>
         </section>
@@ -112,12 +112,12 @@ export default function HomePage() {
              <div className="absolute top-0 left-0 w-full h-full bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-white via-transparent to-transparent" />
           </div>
           <div className="relative z-10 text-center px-6">
-            <h2 className="text-3xl md:text-5xl font-display font-bold text-white mb-6">Ready to experience the future of docs?</h2>
-            <p className="text-indigo-100 text-lg mb-10 max-w-2xl mx-auto opacity-80">Join thousands of users converting documents with military-grade privacy and speed.</p>
+            <h2 className="text-3xl md:text-5xl font-display font-bold text-white mb-6">Ready to convert your documents?</h2>
+            <p className="text-indigo-100 text-lg mb-10 max-w-2xl mx-auto opacity-80">Join thousands of users converting files with military-grade privacy and speed.</p>
             <Unauthenticated>
               <Dialog>
                 <DialogTrigger asChild>
-                  <Button size="lg" className="bg-white text-indigo-600 hover:bg-indigo-50 rounded-full px-10 font-black text-lg shadow-2xl">Create Free Account</Button>
+                  <Button size="lg" className="bg-white text-indigo-600 hover:bg-indigo-50 rounded-full px-10 font-black text-lg shadow-2xl">Convert Now</Button>
                 </DialogTrigger>
                 <DialogContent className="sm:max-w-[400px] p-0 overflow-hidden border-none bg-transparent shadow-none">
                   <div className="bg-card p-8 rounded-2xl border shadow-2xl">
@@ -128,7 +128,7 @@ export default function HomePage() {
             </Unauthenticated>
             <Authenticated>
               <Button asChild size="lg" className="bg-white text-indigo-600 hover:bg-indigo-50 rounded-full px-10 font-black text-lg shadow-2xl">
-                <Link to="/dashboard">View Your History</Link>
+                <Link to="/dashboard">View History</Link>
               </Button>
             </Authenticated>
           </div>
@@ -140,7 +140,7 @@ export default function HomePage() {
           <span className="hover:text-indigo-600 cursor-pointer transition-colors font-bold text-xs uppercase tracking-widest">Terms</span>
           <span className="hover:text-indigo-600 cursor-pointer transition-colors font-bold text-xs uppercase tracking-widest">Security</span>
         </div>
-        <p className="text-muted-foreground/50 text-[10px] uppercase font-bold tracking-[0.3em]">&copy; {new Date().getFullYear()} DocMorph Pro • All Rights Reserved</p>
+        <p className="text-muted-foreground/50 text-[10px] uppercase font-bold tracking-[0.3em]">&copy; {new Date().getFullYear()} All Document Converter • Professional Edition</p>
       </footer>
       <Toaster richColors closeButton position="bottom-right" />
     </div>
@@ -155,12 +155,5 @@ function FeatureCard({ title, description, icon }: { title: string; description:
       <h3 className="font-bold text-2xl tracking-tight">{title}</h3>
       <p className="text-muted-foreground leading-relaxed font-medium">{description}</p>
     </div>
-  );
-}
-function FileText(props: any) {
-  return (
-    <svg {...props} xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-      <path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z" /><polyline points="14 2 14 8 20 8" /><line x1="16" y1="13" x2="8" y2="13" /><line x1="16" y1="17" x2="8" y2="17" /><line x1="10" y1="9" x2="8" y2="9" />
-    </svg>
   );
 }

@@ -30,8 +30,8 @@ export function AppSidebar(): JSX.Element {
             <Sparkles className="h-5 w-5" />
           </div>
           <div className="flex flex-col gap-0.5 leading-none">
-            <span className="font-display font-bold text-lg tracking-tight">DocMorph</span>
-            <span className="text-[10px] text-muted-foreground uppercase tracking-widest font-medium">Pro Edition</span>
+            <span className="font-display font-bold text-lg tracking-tight">All Document Converter</span>
+            <span className="text-[10px] text-muted-foreground uppercase tracking-widest font-medium">Professional Edition</span>
           </div>
         </div>
       </SidebarHeader>
@@ -67,7 +67,7 @@ export function AppSidebar(): JSX.Element {
           <SidebarGroupLabel>Resources</SidebarGroupLabel>
           <SidebarMenu>
             <SidebarMenuItem>
-              <SidebarMenuButton asChild tooltip="Documentation">
+              <SidebarMenuButton asChild tooltip="Help & Support">
                 <a href="#" className="flex items-center gap-2">
                   <LifeBuoy className="h-4 w-4" />
                   <span>Help & Support</span>
@@ -76,7 +76,7 @@ export function AppSidebar(): JSX.Element {
             </SidebarMenuItem>
             <SidebarMenuItem>
               <SidebarMenuButton asChild tooltip="Source Code">
-                <a href="https://github." className="flex items-center gap-2">
+                <a href="https://github.com" className="flex items-center gap-2">
                   <Github className="h-4 w-4" />
                   <span>GitHub</span>
                 </a>
@@ -87,8 +87,8 @@ export function AppSidebar(): JSX.Element {
       </SidebarContent>
       <SidebarFooter className="p-4">
         <div className="rounded-xl bg-muted/50 p-3 text-[10px] text-muted-foreground leading-relaxed">
-          DocMorph v1.2.0 <br />
-          All processing is done locally.
+          All Document Converter v2.0 <br />
+          Privacy-first local processing.
         </div>
       </SidebarFooter>
     </Sidebar>

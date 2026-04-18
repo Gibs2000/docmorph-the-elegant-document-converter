@@ -48,8 +48,8 @@ export function DashboardPage() {
               <Database className="h-10 w-10 text-muted-foreground" />
             </div>
             <div className="max-w-md space-y-2">
-              <h2 className="text-3xl font-bold tracking-tight">History Dashboard</h2>
-              <p className="text-muted-foreground">Sign in to securely store and retrieve your document conversion history across devices.</p>
+              <h2 className="text-3xl font-bold tracking-tight">Conversion History</h2>
+              <p className="text-muted-foreground">Sign in to securely store and retrieve your conversion history across devices with All Document Converter.</p>
             </div>
             <div className="w-full max-w-sm bg-card p-8 rounded-2xl border shadow-xl">
               <SignInForm />
@@ -63,14 +63,14 @@ export function DashboardPage() {
                 <div className="flex items-center gap-2 text-indigo-600 font-bold uppercase tracking-widest text-[10px]">
                   <Clock className="h-3 w-3" /> Management
                 </div>
-                <h1 className="text-4xl font-display font-bold">Your Library</h1>
-                <p className="text-muted-foreground">Cloud-synced conversion history and generated documents.</p>
+                <h1 className="text-4xl font-display font-bold">Document History</h1>
+                <p className="text-muted-foreground">Your cloud-synced conversion results and history.</p>
               </div>
               <div className="flex flex-col sm:flex-row gap-3 w-full lg:w-auto">
                 <div className="relative flex-1 sm:w-64">
                   <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
                   <Input
-                    placeholder="Filter by name..."
+                    placeholder="Search history..."
                     className="pl-10 h-10 bg-muted/50 border-none rounded-xl text-sm"
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
@@ -78,7 +78,7 @@ export function DashboardPage() {
                 </div>
                 <div className="relative">
                   <Filter className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-                  <select 
+                  <select
                     className="pl-10 h-10 w-full sm:w-40 bg-muted/50 border-none rounded-xl text-xs font-bold uppercase appearance-none pr-8"
                     value={filterType}
                     onChange={(e) => setFilterType(e.target.value)}
@@ -155,11 +155,11 @@ export function DashboardPage() {
                   <HardDrive className="h-10 w-10" />
                 </div>
                 <div className="max-w-xs space-y-2">
-                  <h3 className="text-xl font-bold">No documents found</h3>
-                  <p className="text-sm text-muted-foreground">Any converted files you sync to cloud will appear in this private vault.</p>
+                  <h3 className="text-xl font-bold">No history found</h3>
+                  <p className="text-sm text-muted-foreground">Any files you convert while signed in will appear in this private vault.</p>
                 </div>
                 <Button asChild variant="outline" className="rounded-full px-8 font-bold border-indigo-600/20 text-indigo-600">
-                  <Link to="/">Convert Your First Doc <ArrowLeft className="ml-2 h-4 w-4 rotate-180" /></Link>
+                  <Link to="/">Convert Now <ArrowLeft className="ml-2 h-4 w-4 rotate-180" /></Link>
                 </Button>
               </div>
             )}

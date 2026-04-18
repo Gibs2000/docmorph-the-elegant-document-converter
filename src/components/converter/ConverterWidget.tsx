@@ -49,7 +49,6 @@ export function ConverterWidget() {
   const handleFileDrop = useCallback((droppedFile: File) => {
     setFile(droppedFile);
     setStep('OPTIONS');
-    // Set a sensible default target
     const ext = droppedFile.name.split('.').pop()?.toLowerCase();
     if (ext === 'docx') setTargetFormat('pdf');
     else if (ext === 'xlsx' || ext === 'csv') setTargetFormat(ext === 'xlsx' ? 'csv' : 'xlsx');
@@ -72,9 +71,8 @@ export function ConverterWidget() {
         filename: newFilename,
         mimeType: blob.type,
         size: blob.size,
-        description: `${inputFormat.toUpperCase()} to ${targetFormat.toUpperCase()} conversion`
+        description: `Converted ${inputFormat.toUpperCase()} to ${targetFormat.toUpperCase()}`
       });
-      toast.success("Saved to cloud history", { icon: <Cloud className="h-4 w-4" /> });
     } catch (error) {
       console.error("Cloud sync failed:", error);
     }
@@ -83,20 +81,20 @@ export function ConverterWidget() {
     if (!file) return;
     setStep('PROCESSING');
     setProgress(10);
-    setStatusText(`Reading ${inputFormat.toUpperCase()} structure...`);
+    setStatusText(`Reading ${inputFormat.toUpperCase()}...`);
     try {
       const interval = setInterval(() => {
         setProgress(prev => {
           if (prev < 40) setStatusText("Parsing document content...");
-          if (prev >= 40 && prev < 70) setStatusText(`Generating ${targetFormat.toUpperCase()} format...`);
-          if (prev >= 70) setStatusText("Finalizing output...");
+          if (prev >= 40 && prev < 70) setStatusText(`Converting to ${targetFormat.toUpperCase()}...`);
+          if (prev >= 70) setStatusText("Finalizing document...");
           return Math.min(prev + 2, 95);
         });
       }, 100);
       const resultBlob = await processConversion(file, targetFormat);
       clearInterval(interval);
       setProgress(100);
-      setStatusText("Morphed successfully!");
+      setStatusText("Conversion complete!");
       const url = URL.createObjectURL(resultBlob);
       setDownloadUrl(url);
       void syncToHistory(resultBlob, file.name);
@@ -111,7 +109,7 @@ export function ConverterWidget() {
       }, 600);
     } catch (error) {
       setStep('OPTIONS');
-      toast.error('Conversion failed. Format might be corrupted.');
+      toast.error('Conversion failed. Please try a different format.');
     }
   };
   const reset = () => {
@@ -139,14 +137,14 @@ export function ConverterWidget() {
                 <div className="text-left overflow-hidden">
                   <p className="font-bold truncate text-lg">{file.name}</p>
                   <p className="text-xs text-muted-foreground font-mono uppercase">
-                    Detected: {inputFormat} • {(file.size / 1024).toFixed(1)} KB
+                    {inputFormat} • {(file.size / 1024).toFixed(1)} KB
                   </p>
                 </div>
               </div>
               <div className="space-y-4 text-left">
                 <div className="flex justify-between items-center">
-                  <label className="text-xs font-bold text-muted-foreground uppercase tracking-widest">Target Format</label>
-                  {isAuthenticated && <div className="flex items-center gap-1 text-[10px] text-indigo-500 font-bold uppercase"><Cloud className="h-3 w-3" /> Sync Active</div>}
+                  <label className="text-xs font-bold text-muted-foreground uppercase tracking-widest">Select Output Format</label>
+                  {isAuthenticated && <div className="flex items-center gap-1 text-[10px] text-indigo-500 font-bold uppercase"><Cloud className="h-3 w-3" /> Auto-Sync Active</div>}
                 </div>
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
                   {availableTargets.map((format) => (
@@ -168,7 +166,7 @@ export function ConverterWidget() {
               <div className="flex gap-4 pt-4">
                 <Button variant="outline" className="flex-1 h-12 rounded-xl font-bold" onClick={reset}>Cancel</Button>
                 <Button className="flex-1 h-12 rounded-xl bg-indigo-600 hover:bg-indigo-700 shadow-lg font-bold" onClick={startConversion}>
-                  Morph to {targetFormat.toUpperCase()}
+                  Convert to {targetFormat.toUpperCase()}
                 </Button>
               </div>
             </motion.div>
@@ -196,7 +194,7 @@ export function ConverterWidget() {
               <div className="w-20 h-20 bg-green-500/10 rounded-full flex items-center justify-center mx-auto text-green-500 border border-green-500/20">
                 <CheckCircle2 className="w-10 h-10" />
               </div>
-              <h3 className="text-2xl font-bold">Document Reborn</h3>
+              <h3 className="text-2xl font-bold">Document Ready</h3>
               <div className="flex flex-col gap-3">
                 <Button asChild size="lg" className="h-14 rounded-xl bg-indigo-600 hover:bg-indigo-700 shadow-xl font-bold">
                   <a href={downloadUrl || '#'} download={`${file?.name.split('.')[0]}.${targetFormat === 'markdown' ? 'md' : targetFormat}`}>
@@ -204,7 +202,7 @@ export function ConverterWidget() {
                   </a>
                 </Button>
                 <Button variant="ghost" onClick={reset} className="h-10 rounded-xl font-bold text-muted-foreground">
-                  <RefreshCcw className="mr-2 h-4 w-4" /> Start New Conversion
+                  <RefreshCcw className="mr-2 h-4 w-4" /> New Conversion
                 </Button>
               </div>
             </motion.div>
