@@ -82,7 +82,8 @@ function runSetupCommands() {
     "bun add canvas-confetti@^1.9.3",
     "bun add marked@^14.1.2",
     "bun add turndown@^7.2.0",
-    "bun add mammoth docx xlsx jspdf pdf-lib pptxgenjs"
+    "bun add mammoth docx xlsx jspdf pdf-lib pptxgenjs",
+    "bun add react-router-dom"
 ];
     
     if (commands.length === 0) {
