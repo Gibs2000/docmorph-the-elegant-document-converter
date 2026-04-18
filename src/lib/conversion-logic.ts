@@ -81,7 +81,8 @@ export async function processConversion(file: File, target: ConversionFormat): P
         const slide = pres.addSlide();
         slide.addText(lines.slice(i, i + 10).join('\n'), { x: 1, y: 1, w: 8, h: 4, fontSize: 18 });
       }
-      const buffer = await pres.write('blob') as Blob;
+      // Fixed: Pass options object instead of string literal to match WriteProps
+      const buffer = await pres.write({ outputType: 'blob' }) as Blob;
       return buffer;
     }
     case 'markdown': {

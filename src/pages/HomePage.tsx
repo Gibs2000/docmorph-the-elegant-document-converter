@@ -1,4 +1,5 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 import { ThemeToggle } from '@/components/ThemeToggle';
 import { Toaster } from '@/components/ui/sonner';
 import { SignOutButton } from '@/components/SignOutButton';
@@ -73,7 +74,7 @@ export default function HomePage() {
             <span className="text-gradient">morphed locally.</span>
           </h1>
           <p className="max-w-3xl text-lg md:text-2xl text-muted-foreground mb-16 animate-slide-up [animation-delay:200ms] leading-relaxed font-medium">
-            Professional-grade conversion for <span className="text-foreground font-bold">DOCX, PDF, XLSX</span> and more. 
+            Professional-grade conversion for <span className="text-foreground font-bold">DOCX, PDF, XLSX</span> and more.
             All processing happens in your browser—your data never touches our servers.
           </p>
           <div className="w-full max-w-3xl animate-scale-in [animation-delay:400ms] mb-24 relative">
