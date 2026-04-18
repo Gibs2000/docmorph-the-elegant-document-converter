@@ -77,7 +77,12 @@ function updateWranglerJsonc() {
 }
 
 function runSetupCommands() {
-    const commands = [];
+    const commands = [
+    "bun add react-dropzone@^14.2.3",
+    "bun add canvas-confetti@^1.9.3",
+    "bun add marked@^14.1.2",
+    "bun add turndown@^7.2.0"
+];
     
     if (commands.length === 0) {
         console.log('⊘ No setup commands to run');
