@@ -2,12 +2,8 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { ThemeToggle } from '@/components/ThemeToggle';
 import { Toaster } from '@/components/ui/sonner';
-import { SignOutButton } from '@/components/SignOutButton';
-import { Authenticated, Unauthenticated } from "convex/react";
-import { SignInForm } from "@/components/SignInForm";
 import { ConverterWidget } from '@/components/converter/ConverterWidget';
-import { Sparkles, ShieldCheck, Zap, Cloud, FileCode, FileSpreadsheet, Lock, FileText } from 'lucide-react';
-import { Dialog, DialogContent, DialogTrigger, DialogTitle, DialogDescription } from "@/components/ui/dialog";
+import { Sparkles, ShieldCheck, Zap, Cloud, FileCode, FileSpreadsheet, Lock, FileText, Clock, FileType } from 'lucide-react';
 import { Button } from "@/components/ui/button";
 export default function HomePage() {
   return (
@@ -27,39 +23,12 @@ export default function HomePage() {
           </div>
           <div className="flex items-center gap-3">
             <ThemeToggle className="relative top-0 right-0" />
-            <Unauthenticated>
-              <Dialog>
-                <DialogTrigger asChild>
-                  <Button variant="ghost" size="sm" className="font-bold">Sign In</Button>
-                </DialogTrigger>
-                <DialogContent className="sm:max-w-[400px] p-0 overflow-hidden border border-border bg-card shadow-2xl rounded-2xl">
-                  <div className="p-8">
-                    <div className="text-center mb-6">
-                      <DialogTitle className="text-2xl font-bold mb-1">Sign In</DialogTitle>
-                      <DialogDescription className="text-sm text-muted-foreground">Securely access your conversion history</DialogDescription>
-                    </div>
-                    <SignInForm />
-                  </div>
-                </DialogContent>
-              </Dialog>
-              <Dialog>
-                <DialogTrigger asChild>
-                  <Button size="sm" className="bg-indigo-600 hover:bg-indigo-700 rounded-full px-5 font-bold shadow-lg shadow-indigo-600/20">Start Converting</Button>
-                </DialogTrigger>
-                <DialogContent className="sm:max-w-[400px] p-0 overflow-hidden border border-border bg-card shadow-2xl rounded-2xl">
-                  <div className="p-8">
-                    <div className="text-center mb-6">
-                      <DialogTitle className="text-2xl font-bold mb-1">Create Account</DialogTitle>
-                      <DialogDescription className="text-sm text-muted-foreground">Unlock history sync and pro tools</DialogDescription>
-                    </div>
-                    <SignInForm />
-                  </div>
-                </DialogContent>
-              </Dialog>
-            </Unauthenticated>
-            <Authenticated>
-              <SignOutButton />
-            </Authenticated>
+            <Button asChild variant="ghost" size="sm" className="font-bold gap-2">
+              <Link to="/dashboard">
+                <Clock className="w-4 h-4" />
+                <span className="hidden sm:inline">History</span>
+              </Link>
+            </Button>
           </div>
         </div>
       </nav>
@@ -102,8 +71,8 @@ export default function HomePage() {
             />
             <FeatureCard
               icon={<Cloud className="w-5 h-5" />}
-              title="History Sync"
-              description="Connect your account to securely store conversion results in your private vault. Access your converted documents from any device."
+              title="Optional Cloud Sync"
+              description="Optionally connect your account to securely store conversion results in your private vault. Access your converted documents from any device."
             />
           </div>
         </section>
@@ -112,29 +81,11 @@ export default function HomePage() {
              <div className="absolute top-0 left-0 w-full h-full bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-white via-transparent to-transparent" />
           </div>
           <div className="relative z-10 text-center px-6">
-            <h2 className="text-3xl md:text-5xl font-display font-bold text-white mb-6">Ready to convert your documents?</h2>
-            <p className="text-indigo-100 text-lg mb-10 max-w-2xl mx-auto opacity-80">Join thousands of users converting files with military-grade privacy and speed.</p>
-            <Unauthenticated>
-              <Dialog>
-                <DialogTrigger asChild>
-                  <Button size="lg" className="bg-white text-indigo-600 hover:bg-indigo-50 rounded-full px-10 font-black text-lg shadow-2xl">Convert Now</Button>
-                </DialogTrigger>
-                <DialogContent className="sm:max-w-[400px] p-0 overflow-hidden border border-border bg-card shadow-2xl rounded-2xl">
-                  <div className="p-8">
-                    <div className="text-center mb-6">
-                      <DialogTitle className="text-2xl font-bold mb-1">Sign In or Create Account</DialogTitle>
-                      <DialogDescription className="text-sm text-muted-foreground">Access your conversion history and start converting documents securely</DialogDescription>
-                    </div>
-                    <SignInForm />
-                  </div>
-                </DialogContent>
-              </Dialog>
-            </Unauthenticated>
-            <Authenticated>
-              <Button asChild size="lg" className="bg-white text-indigo-600 hover:bg-indigo-50 rounded-full px-10 font-black text-lg shadow-2xl">
-                <Link to="/dashboard">View History</Link>
-              </Button>
-            </Authenticated>
+            <h2 className="text-3xl md:text-5xl font-display font-bold text-white mb-6">Manage your conversions effortlessly</h2>
+            <p className="text-indigo-100 text-lg mb-10 max-w-2xl mx-auto opacity-80">View your full conversion history, re-download documents, and manage your files securely in our dashboard.</p>
+            <Button asChild size="lg" className="bg-white text-indigo-600 hover:bg-indigo-50 rounded-full px-10 font-black text-lg shadow-2xl transition-all hover:scale-105 active:scale-95">
+              <Link to="/dashboard">Go to Dashboard</Link>
+            </Button>
           </div>
         </section>
       </main>

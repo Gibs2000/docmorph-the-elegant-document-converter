@@ -1,4 +1,4 @@
-import React, { useState, useCallback, useMemo, useEffect } from 'react';
+import React, { useState, useCallback, useMemo } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -16,18 +16,11 @@ const FORMAT_ICONS: Record<string, React.ReactNode> = {
   pdf: <FileType className="w-4 h-4" />,
   xlsx: <FileSpreadsheet className="w-4 h-4" />,
   csv: <FileSpreadsheet className="w-4 h-4" />,
-  markdown: <FileCode className="w-4 h-4" />,
+  markdown: <FileType className="w-4 h-4" />,
   txt: <FileText className="w-4 h-4" />,
   html: <FileJson className="w-4 h-4" />,
   pptx: <FileType className="w-4 h-4" />,
 };
-function FileCode(props: any) {
-  return (
-    <svg {...props} xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-      <polyline points="16 18 22 12 16 6" /><polyline points="8 6 2 12 8 18" />
-    </svg>
-  );
-}
 export function ConverterWidget() {
   const [step, setStep] = useState<Step>('IDLE');
   const [file, setFile] = useState<File | null>(null);
@@ -38,7 +31,6 @@ export function ConverterWidget() {
   const { isAuthenticated } = useConvexAuth();
   const generateUploadUrl = useMutation(api.files.generateUploadUrl);
   const saveFileMetadata = useMutation(api.files.saveFileMetadata);
-
   const inputFormat = useMemo(() => {
     if (!file) return '';
     return file.name.split('.').pop()?.toLowerCase() || '';
@@ -75,7 +67,8 @@ export function ConverterWidget() {
         description: `Converted ${inputFormat.toUpperCase()} to ${targetFormat.toUpperCase()}`
       });
     } catch (error) {
-      console.error("Cloud sync failed:", error);
+      // Silent fail for history sync to avoid disrupting the UI
+      console.warn("Cloud history sync failed (optional):", error);
     }
   };
   const startConversion = async () => {
@@ -98,6 +91,7 @@ export function ConverterWidget() {
       setProgress(100);
       setStatusText("Conversion complete!");
       setResultBlob(resultBlob);
+      // Attempt background sync if authenticated
       void syncToHistory(resultBlob, file.name);
       setTimeout(() => {
         setStep('DONE');
@@ -111,6 +105,7 @@ export function ConverterWidget() {
     } catch (error) {
       setStep('OPTIONS');
       toast.error('Conversion failed. Please try a different format.');
+      console.error(error);
     }
   };
   const reset = () => {
@@ -119,7 +114,6 @@ export function ConverterWidget() {
     setStep('IDLE');
     setProgress(0);
   };
-
   const handleDownload = useCallback(() => {
     if (!resultBlob || !file) return;
     const newFilename = `${file?.name?.split('.')[0] || 'document'}.${targetFormat === 'markdown' ? 'md' : targetFormat}`;
@@ -157,7 +151,11 @@ export function ConverterWidget() {
               <div className="space-y-4 text-left">
                 <div className="flex justify-between items-center">
                   <label className="text-xs font-bold text-muted-foreground uppercase tracking-widest">Select Output Format</label>
-                  {isAuthenticated && <div className="flex items-center gap-1 text-[10px] text-indigo-500 font-bold uppercase"><Cloud className="h-3 w-3" /> Auto-Sync Active</div>}
+                  {isAuthenticated && (
+                    <div className="flex items-center gap-1 text-[10px] text-indigo-500 font-bold uppercase">
+                      <Cloud className="h-3 w-3" /> Auto-Sync Active
+                    </div>
+                  )}
                 </div>
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
                   {availableTargets.map((format) => (
